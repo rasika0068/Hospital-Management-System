@@ -1,59 +1,96 @@
+# Hospital Management System – DevOps Project
 
-# Hospital Management System
+A Java 21 and Spring Boot-based Hospital Management System upgraded with REST APIs, MySQL database integration, Docker containerization, and GitHub Actions CI/CD.
 
-A console-based Hospital Management System developed using Java. This application manages patient records, doctor details, appointments, and billing through a menu-driven interface.
+## Tech Stack
+
+- **Backend:** Java 21, Spring Boot 3.5.9
+- **Build Tool:** Maven
+- **Database:** MySQL 8.4
+- **Containerization:** Docker, Docker Compose
+- **CI/CD:** GitHub Actions
+- **Image Registry:** Docker Hub
+- **Version Control:** Git and GitHub
 
 ## Features
 
-- Add and view patient records
-- Add and view doctor details
-- Search patients and doctors by ID
-- Update patient information
-- Delete patient records with appointment validation
-- Book and view appointments
-- Generate patient bills
-- Input validation and exception handling
-- Duplicate ID checking
+- Patient management – Create, view, update, and delete patients.
+- Doctor management – Manage doctor records.
+- Appointment management – Schedule and manage appointments.
+- Billing API – Calculate consultation and medicine charges.
+- Health endpoint – Check application availability.
+- MySQL persistence using Spring Data JPA.
 
-## Technologies Used
+## REST API Endpoints
 
-- Java
-- Object-Oriented Programming (OOP)
-- Java Collections Framework (ArrayList)
-- Exception Handling
-- Eclipse IDE
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Application health check |
+| POST | `/api/patients` | Add patient |
+| GET | `/api/patients` | View patients |
+| PUT | `/api/patients/{id}` | Update patient |
+| DELETE | `/api/patients/{id}` | Delete patient |
+| POST | `/api/doctors` | Add doctor |
+| GET | `/api/doctors` | View doctors |
+| POST | `/api/appointments` | Create appointment |
+| GET | `/api/appointments` | View appointments |
+| GET | `/api/billing/{patientId}/{doctorId}` | Generate billing details |
 
-## Project Structure
+## Run with Docker Compose
 
-```text
-Hospital-Management-System/
-├── src/
-│   ├── module-info.java
-│   └── hospital/
-│       ├── Appointment.java
-│       ├── Billing.java
-│       ├── Doctor.java
-│       ├── HospitalService.java
-│       ├── Main.java
-│       ├── Patient.java
-│       └── Person.java
-├── .classpath
-├── .project
-├── .settings/
-└── README.md
+1. Clone the repository:
+
+   ```bash
+   git clone -b devops-upgrade https://github.com/rasika0068/Hospital-Management-System.git
+   cd Hospital-Management-System
+   ```
+
+2. Create a `.env` file with your database credentials:
+
+   ```env
+   DB_USERNAME=hospital_user
+   DB_PASSWORD=your_database_password
+   MYSQL_ROOT_PASSWORD=your_root_password
+   ```
+
+3. Start the application:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. Test the application:
+
+   ```bash
+   curl http://localhost:8082/health
+   ```
+
+## CI/CD Pipeline
+
+GitHub Actions automates:
+
+1. Source code checkout.
+2. Java 21 setup.
+3. Maven build and verification.
+4. Docker image build.
+5. Docker Hub authentication.
+6. Docker image publishing with `latest` and commit SHA tags.
+
+Docker Hub image:
+
+`rasika2930/hospital-management-system:latest`
+
+## Docker Commands
+
+```bash
+docker compose ps
+docker compose logs -f
+docker compose down
 ```
 
-## How to Run
+## Developer
 
-1. Open Eclipse IDE.
-2. Import the project using Existing Projects into Workspace.
-3. Open `src/hospital/Main.java`.
-4. Run it as a Java Application.
+**Rasika Vasule**
 
-## Data Storage
-
-Patient, doctor, and appointment records are stored in ArrayLists during program execution. Data is not permanently saved after the application closes.
-
-## Author
-
-Rasika Vasule
+- GitHub: https://github.com/rasika0068
+- LinkedIn: https://linkedin.com/in/rasika-vasule
