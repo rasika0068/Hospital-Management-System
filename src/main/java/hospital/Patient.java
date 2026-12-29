@@ -1,9 +1,18 @@
 
 package hospital;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "patients")
 public class Patient extends Person {
 
     private String disease;
+
+    // Required by JPA
+    protected Patient() {
+    }
 
     public Patient(int id, String name, int age,
                    String gender, String disease) {
@@ -16,18 +25,6 @@ public class Patient extends Person {
         return disease;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
-
-    public void setGender(String gender) {
-        this.gender = gender;
-    }
-
     public void setDisease(String disease) {
         this.disease = disease;
     }
@@ -38,3 +35,4 @@ public class Patient extends Person {
         System.out.println("Disease: " + disease);
     }
 }
+
